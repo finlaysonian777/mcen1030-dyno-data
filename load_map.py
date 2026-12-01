@@ -18,14 +18,16 @@ load = np.clip(hp / outHPmax, 0, 1)
 # 4. Create coordinate mesh grid for background map visualization
 R, L = np.meshgrid(np.linspace(rpm.min(), rpm.max(), 100), np.linspace(0, 1, 100))
 
-# --- CALIBRATED Z FORMULA ---
-# Centered at peak torque (~8250 RPM from powerband) and scaled with a spread of 1500 RPM for realistic engine characteristics
-Z = L * np.exp(-((R - 8250) / 1500)**2)
+# Center the illustrative background on measured peak torque; use the 90% powerband for its width.
+power_rows = plot_df[plot_df['Power'] >= 0.90 * outHPmax]
+peak_torque_rpm = plot_df.loc[plot_df['Torque'].idxmax(), 'RPM']
+spread = max((power_rows['RPM'].max() - power_rows['RPM'].min()) / 2, 1)
+Z = L * np.exp(-((R - peak_torque_rpm) / spread)**2)
 
 # 5. Plot the results
 plt.figure(figsize=(8, 5))
 contour = plt.contourf(R, L, Z, levels=20, cmap='plasma')
-plt.colorbar(contour, label='Engine Efficiency / Load Intensity')
+plt.colorbar(contour, label='Illustrative Load Intensity')
 plt.scatter(rpm, load, color='cyan', edgecolor='black', s=30, label='Actual Run Points')
 
 plt.title('Engine Operating Map: Load vs. RPM (Formula CB7)', fontsize=12)
