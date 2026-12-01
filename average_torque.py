@@ -1,4 +1,4 @@
-## AVG TORQUE - Abby
+## AVG TORQUE - Ian
 def avgT(rpmMin, rpmMax, torque):
   # Average powered-run samples inside the inclusive RPM limits.
   return torque[(df['RPM'] >= rpmMin) & (df['RPM'] <= rpmMax) & (df['Power'] > 0)].mean()
