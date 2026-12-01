@@ -1,0 +1,38 @@
+Dyno Data
+Ian Finlayson section draft for review
+November 30, 2026
+Repository: https://github.com/finlaysonian777/mcen1030-dyno-data
+
+Standards claimed
+No new divergent standard is claimed by this draft. Choose claims only after checking the course definitions against work you can explain.
+
+File Map
+The complete file map is in README.md. The dyno CSV supplies RPM, power, and torque. powerband.py finds the 90 percent power and torque limits. power_torque_plot.py uses those limits to shade the curves. load_map.py divides measured power by peak power and plots it against RPM. average_torque.py averages powered-run torque over requested RPM limits. lambda_analysis.py combines ECU lambda measurements with dyno torque by RPM. run_all.py provides their shared variables and saves the plots.
+
+File Info and Annotate
+The load map is mostly Process and Analyze. Its input is Formula CB7-Run.csv, with three metadata rows skipped. It keeps rows with Power > 0 and uses RPM and Power to calculate the normalized power fraction. Its output is an RPM versus power-fraction plot with the measured points over a colored background.
+
+    load = np.clip(hp / outHPmax, 0, 1)
+
+This divides each measured power by the largest power in the powered run. A value of 1 means peak measured power. This is a relative power value; it is not a measurement of throttle, manifold load, or efficiency.
+
+    Z = L * np.exp(-((R - 8250) / 1500)**2)
+
+The background uses a chosen Gaussian centered at 8250 RPM. The 1500 RPM value sets its width. These values shape the illustration; they do not fit a measured efficiency model. The measured scatter points carry the actual run information.
+
+    return torque[(df['RPM'] >= rpmMin) & (df['RPM'] <= rpmMax) & (df['Power'] > 0)].mean()
+
+The completed average-torque function includes both RPM endpoints and excludes coast-down rows using positive power. It takes the arithmetic mean of the selected Torque values. The torque argument must be a pandas Series aligned with df. The function depends on df from the dyno-loading step. This completion was assisted by Codex. The original notebook labels this cell Abby, so file leadership should be agreed with her before putting an individual name on it.
+
+Verify
+No original Pin-up 1 verification plan was supplied. The following checks were performed during this finishing session, rather than being claimed as earlier plans.
+
+The live Colab average-torque cell printed 53.77 lb-ft. Independent arithmetic from the CSV selected 135 rows with Power > 0 and gave 53.7732166713333 lb-ft, matching after rounding. This checks the completed function against a separate calculation. It is an average across samples in the selected RPM range, not a time-weighted average. The CSV metadata average is 51.01666641 lb-ft; the positive-power selection gives a different statistic, so these values should not be substituted for each other.
+
+The packaged verification results are recorded in verification.txt, including endpoint and empty-range behavior and checks of the load-map normalization. Review those results before inserting this text into the final report.
+
+Limitations
+One run cannot establish repeatability. Normalizing power hides absolute differences between runs. The colored map is illustrative. In the lambda analysis, aligning measurements by RPM does not prove that fuel mixture causes or does not cause the torque dip. The available script has no partial-correlation calculation; any report claim that it does would need separate evidence or a correction by the section's owner.
+
+AI Audit
+The dated spec_history note records the real prompt constraints, assistant explanation, change, and observed output from this session. No prior prompts or personal critiques have been invented. A complete individual audit should use one or two authentic exchanges and describe your actual judgment after reviewing and understanding the change. Hugh's supplied audit text has not been edited or endorsed here.
