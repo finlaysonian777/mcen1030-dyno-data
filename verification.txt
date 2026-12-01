@@ -8,3 +8,5 @@ PASS: only notebook cell 5 differs; all other cells match original.
 PASS: exported teammates' code and unfinished draft match original source exactly.
 PASS: all active top-level Python files compile.
 Archive lambda_draft.py retains its original bare-def syntax error and is excluded.
+PASS: run_all.py completed with real pandas, NumPy, and matplotlib; all three figures were saved. Peak power 94.76 hp, powerband 7850-9750 RPM, peak torque 58.16 lb-ft, mean torque 53.77 lb-ft; interpolated lambda range 0.814-0.838.
+
