@@ -11,11 +11,11 @@ def lamVal(lam):
         return 'near stoichiometric'
 
 # ---- Torque: the dyno file ----
-dyno = pd.read_csv('/Formula CB7-Run.csv', skiprows=3, index_col=False)
+dyno = pd.read_csv('Formula CB7-Run.csv', skiprows=3, index_col=False)
 dyno = dyno[dyno['Power'] > 0]                          # removes the coast-down rows at the end
 
 # ---- Lambda: the engine computer file ----
-ecu = pd.read_csv('/Dyno_Runs.csv', encoding='utf-8-sig')            # opens the engine computer log
+ecu = pd.read_csv('Dyno_Runs.csv', encoding='utf-8-sig')            # opens the engine computer log
 pulls = ecu[ecu['Throttle Position(%)'] >= 95]                      # keeps only the two full-throttle pulls
 pulls = pulls[['RPM(RPM)', 'Internal Wideband 1 Lambda(λ)']].copy() # keeps just RPM and lambda with correct λ character
 pulls.columns = ['RPM', 'Lambda']                                   # gives them simple names
