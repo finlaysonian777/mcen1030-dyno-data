@@ -1,4 +1,4 @@
-"""Run the exported cells together without editing teammates' source."""
+"""Run the exported cells together."""
 from pathlib import Path
 import pandas as pd
 import matplotlib
