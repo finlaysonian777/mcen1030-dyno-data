@@ -1,0 +1,11 @@
+Recorded November 30, 2026 for this assistance session
+
+Actual user constraints: finish avg torque in Colab with as little code as possible; do not otherwise change code or Abby's and Hugh's work; export .py files and integrate them in GitHub.
+
+Decision: keep the avgT(rpmMin, rpmMax, torque) interface. Select rows with RPM >= rpmMin, RPM <= rpmMax, and Power > 0, then call mean(). The torque Series must align with df. This avoids treating RPM values as array positions. Include a single print call to demonstrate the calculation.
+
+Actual assistant explanation: "The average-torque function currently treats RPM limits as a loop and uses .length, which won't work in Python. I'll replace it with a short calculation that averages torque between inclusive RPM limits, leaving the other code unchanged."
+
+Observed result: the live Colab cell ran, printed Average torque (lb-ft): 53.77, and showed All changes saved. Independent CSV arithmetic gave 53.7732166713333 across 135 positive-power samples.
+
+Integration: preserve active analysis cells as separate .py files; archive the unused draft containing a bare def. A new runner supplies shared state, redirects CSV paths, and saves plots. No past prompts, critique by Ian, or earlier verification plans are asserted here. Earlier spec versions and authentic AI exchanges must come from actual saved team records.
