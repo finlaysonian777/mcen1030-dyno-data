@@ -10,3 +10,10 @@ PASS: all active top-level Python files compile.
 Archive lambda_draft.py retains its original bare-def syntax error and is excluded.
 PASS: run_all.py completed with real pandas, NumPy, and matplotlib; all three figures were saved. Peak power 94.76 hp, powerband 7850-9750 RPM, peak torque 58.16 lb-ft, mean torque 53.77 lb-ft; interpolated lambda range 0.814-0.838.
 
+
+Adaptive Z update, November 30, 2026:
+The earlier source-preservation checks above describe the initial packaging. The load_map.py cell was subsequently updated at Ian's request.
+PASS: live Colab execution [17] completed with one plot and no execution errors; downloaded cell exactly matches tested load_map.py.
+PASS: Colab title contains the GitHub repository link.
+PASS: supplied data center=8250 RPM, spread=950 RPM; alternate data center=1000 RPM, spread=500 RPM; single-point powerband spread=1 RPM; all Z values finite within [0,1].
+PASS: full integrated run_all.py completed successfully.
