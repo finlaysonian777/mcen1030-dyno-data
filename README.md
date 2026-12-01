@@ -31,16 +31,5 @@ The two supplied CSVs go in `data/`. The runner prints powerband, torqueband, av
 | `archive/Project-original.ipynb` | Downloaded notebook | Unchanged original snapshot | Team |
 | `archive/lambda_draft.py` | Original cell 6 | Unfinished draft, excluded from runner | Team |
 
-The notebook retains the unfinished lambda draft. Do not use Run all on the notebook without addressing that original cell; use `run_all.py` for the integrated version. `archive/lambda_draft.py` deliberately retains its original syntax error.
 
-## Data and interpretation
 
-The dyno CSV was copied from `Formula CB7-Run(in).csv` downloaded locally; only its packaged filename changed. Its metadata identifies Run 28 and a run date of September 18, 2026. The ECU CSV was supplied as `Dyno_Runs.csv`. The files were packaged November 30, 2026. The original acquisition source, ECU run date, sensor calibration, and whether both logs describe the same pull still need team confirmation.
-
-Average torque means the arithmetic mean of rows with positive power inside the inclusive RPM limits. It is sample weighted, not a time average or integral. Empty selections return NaN. The supplied run yields 53.77 lb-ft across 135 powered rows; the export's summary metadata uses a different average and is not the same calculation.
-
-The load-map background is an illustrative Gaussian, not measured engine efficiency. Lambda alignment combines full-throttle samples by RPM; it does not establish causality or rule out fueling as the cause of a dip. The preserved lambda script does not implement a partial-correlation test.
-
-## Spec history
-
-The dated note in `spec_history/` documents this assistance session only. Earlier specs and prompts should be kept from the team's actual saved records.
