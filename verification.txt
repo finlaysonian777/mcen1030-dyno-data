@@ -1,0 +1,10 @@
+Verification performed November 30, 2026 using supplied CSVs
+PASS: 135 powered samples; mean torque 53.773216671333 lb-ft.
+PASS: full-range avgT equals independent sum/count.
+PASS: inclusive 3550 to 3650 RPM selects 3 rows; mean 40.598144533333 lb-ft.
+PASS: an empty 20000 to 21000 RPM range returns NaN.
+PASS: normalized power stays in [0,1] and reaches exactly 1.
+PASS: only notebook cell 5 differs; all other cells match original.
+PASS: exported teammates' code and unfinished draft match original source exactly.
+PASS: all active top-level Python files compile.
+Archive lambda_draft.py retains its original bare-def syntax error and is excluded.
