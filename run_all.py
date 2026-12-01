@@ -6,6 +6,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent
+(ROOT / 'figures').mkdir(exist_ok=True)
 read_csv = pd.read_csv
 def project_csv(path, *args, **kwargs):
     # Redirect the notebook's root paths to the packaged CSV files.
@@ -24,3 +25,4 @@ try:
         exec(compile((ROOT / name).read_text(encoding='utf-8'), name, 'exec'), namespace)
 finally:
     pd.read_csv = read_csv
+
