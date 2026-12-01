@@ -41,6 +41,6 @@ Average torque means the arithmetic mean of rows with positive power inside the 
 
 The load-map background is an illustrative Gaussian, not measured engine efficiency. Lambda alignment combines full-throttle samples by RPM; it does not establish causality or rule out fueling as the cause of a dip. The preserved lambda script does not implement a partial-correlation test.
 
-## Report and history
+## Spec history
 
-`Ian_sections.txt` contains suggested File Map and File Info text to review and insert into the team report. It does not replace Abby's or Hugh's sections. A final team PDF is still required by the assignment. The dated note in `spec_history/` documents this session only; it is not a reconstruction of the team's earlier history.
+The dated note in `spec_history/` documents this assistance session only. Earlier specs and prompts should be kept from the team's actual saved records.
