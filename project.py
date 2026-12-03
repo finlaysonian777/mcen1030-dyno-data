@@ -126,17 +126,17 @@ dyno = pd.read_csv('Formula CB7-Run.csv', skiprows=3, index_col=False)  #reads c
 dyno = dyno[dyno['Power'] > 0]                          # removes the coast-down rows at the end
 
 # ---- Lambda: the engine computer file ----
-ecu = pd.read_csv('Dyno_Runs.csv', encoding='utf-8-sig')            # opens the engine computer log   ********************************google
+ecu = pd.read_csv('Dyno_Runs.csv', encoding='utf-8-sig')            # opens the engine computer log   
 pulls = ecu[ecu['Throttle Position(%)'] >= 95]                      # keeps only the two full-throttle pulls
 pulls = pulls[['RPM(RPM)', 'Internal Wideband 1 Lambda(λ)']].copy() # keeps just RPM and lambda with correct λ character, decided rpm is read ans rpm and lamba value is read as λ (word form)
 pulls.columns = ['RPM', 'Lambda']                                   # gives them simple names
 pulls = pulls[pulls['Lambda'] > 0]                                  # removes empty lambda readings
-pulls['RPM bin'] = (pulls['RPM'] // 250) * 250                      # groups RPM into 250-wide buckets *******************************google
+pulls['RPM bin'] = (pulls['RPM'] // 250) * 250                      # groups RPM into 250-wide buckets 
 lam_by_rpm = pulls.groupby('RPM bin')['Lambda'].mean()              # average lambda in each bucket
 
 # ---- Combine them by RPM ----   all of these three lines index it so that the rpm and torque line up WRT, essentially combining both files
 table = dyno[['RPM', 'Torque']].copy()                              # starts with the dyno's RPM and torque
-table['Lambda'] = np.interp(table['RPM'], lam_by_rpm.index + 125, lam_by_rpm.values)  # estimates lambda at each dyno RPM    ****************go thru and simplify!!!
+table['Lambda'] = np.interp(table['RPM'], lam_by_rpm.index + 125, lam_by_rpm.values)  # estimates lambda at each dyno RPM    
 table['Mixture'] = table['Lambda'].apply(lamVal)                    # labels every row rich / lean / near stoichiometric
 
 # ---- Peak torque and its lambda ----
